@@ -1,6 +1,6 @@
 Timing Analyzer report for angry_eces
-Tue Nov 24 21:13:35 2026
-Quartus Prime Version 25.1std.0 Build 1129 10/21/2025 SC Lite Edition
+Mon Nov 30 13:53:51 2026
+Quartus Prime Version 23.1std.0 Build 991 11/28/2023 SC Lite Edition
 
 
 ---------------------
@@ -60,35 +60,35 @@ Quartus Prime Version 25.1std.0 Build 1129 10/21/2025 SC Lite Edition
 ----------------
 ; Legal Notice ;
 ----------------
-Copyright (C) 2025  Altera Corporation. All rights reserved.
-Your use of Altera Corporation's design tools, logic functions 
+Copyright (C) 2023  Intel Corporation. All rights reserved.
+Your use of Intel Corporation's design tools, logic functions 
 and other software and tools, and any partner logic 
 functions, and any output files from any of the foregoing 
 (including device programming or simulation files), and any 
 associated documentation or information are expressly subject 
-to the terms and conditions of the Altera Program License 
-Subscription Agreement, the Altera Quartus Prime License Agreement,
-the Altera IP License Agreement, or other applicable license
+to the terms and conditions of the Intel Program License 
+Subscription Agreement, the Intel Quartus Prime License Agreement,
+the Intel FPGA IP License Agreement, or other applicable license
 agreement, including, without limitation, that your use is for
 the sole purpose of programming logic devices manufactured by
-Altera and sold by Altera or its authorized distributors.  Please
-refer to the Altera Software License Subscription Agreements 
-on the Quartus Prime software download page.
+Intel and sold by Intel or its authorized distributors.  Please
+refer to the applicable agreement for further details, at
+https://fpgasoftware.intel.com/eula.
 
 
 
-+---------------------------------------------------------------------------------+
-; Timing Analyzer Summary                                                         ;
-+-----------------------+---------------------------------------------------------+
-; Quartus Prime Version ; Version 25.1std.0 Build 1129 10/21/2025 SC Lite Edition ;
-; Timing Analyzer       ; Legacy Timing Analyzer                                  ;
-; Revision Name         ; angry_eces                                              ;
-; Device Family         ; Cyclone V                                               ;
-; Device Name           ; 5CSEMA5F31C6                                            ;
-; Timing Models         ; Final                                                   ;
-; Delay Model           ; Combined                                                ;
-; Rise/Fall Delays      ; Enabled                                                 ;
-+-----------------------+---------------------------------------------------------+
++--------------------------------------------------------------------------------+
+; Timing Analyzer Summary                                                        ;
++-----------------------+--------------------------------------------------------+
+; Quartus Prime Version ; Version 23.1std.0 Build 991 11/28/2023 SC Lite Edition ;
+; Timing Analyzer       ; Legacy Timing Analyzer                                 ;
+; Revision Name         ; angry_eces                                             ;
+; Device Family         ; Cyclone V                                              ;
+; Device Name           ; 5CSEMA5F31C6                                           ;
+; Timing Models         ; Final                                                  ;
+; Delay Model           ; Combined                                               ;
+; Rise/Fall Delays      ; Enabled                                                ;
++-----------------------+--------------------------------------------------------+
 
 
 +------------------------------------------+
@@ -96,29 +96,19 @@ on the Quartus Prime software download page.
 +----------------------------+-------------+
 ; Processors                 ; Number      ;
 +----------------------------+-------------+
-; Number detected on machine ; 16          ;
-; Maximum allowed            ; 16          ;
+; Number detected on machine ; 12          ;
+; Maximum allowed            ; 6           ;
 ;                            ;             ;
-; Average used               ; 3.98        ;
-; Maximum used               ; 16          ;
+; Average used               ; 1.85        ;
+; Maximum used               ; 6           ;
 ;                            ;             ;
 ; Usage by Processor         ; % Time Used ;
 ;     Processor 1            ; 100.0%      ;
-;     Processor 2            ;  22.0%      ;
-;     Processor 3            ;  21.9%      ;
-;     Processor 4            ;  21.8%      ;
-;     Processor 5            ;  19.4%      ;
-;     Processor 6            ;  19.4%      ;
-;     Processor 7            ;  19.4%      ;
-;     Processor 8            ;  19.4%      ;
-;     Processor 9            ;  19.4%      ;
-;     Processor 10           ;  19.4%      ;
-;     Processor 11           ;  19.4%      ;
-;     Processor 12           ;  19.4%      ;
-;     Processor 13           ;  19.4%      ;
-;     Processor 14           ;  19.4%      ;
-;     Processor 15           ;  19.4%      ;
-;     Processor 16           ;  19.3%      ;
+;     Processor 2            ;  17.5%      ;
+;     Processor 3            ;  17.4%      ;
+;     Processor 4            ;  17.4%      ;
+;     Processor 5            ;  16.4%      ;
+;     Processor 6            ;  16.4%      ;
 +----------------------------+-------------+
 
 
@@ -127,7 +117,7 @@ on the Quartus Prime software download page.
 +---------------+--------+--------------------------+
 ; SDC File Path ; Status ; Read at                  ;
 +---------------+--------+--------------------------+
-; DE1_SoC.sdc   ; OK     ; Tue Nov 24 21:13:30 2026 ;
+; DE1_SoC.sdc   ; OK     ; Mon Nov 30 13:53:32 2026 ;
 +---------------+--------+--------------------------+
 
 
@@ -145,7 +135,7 @@ on the Quartus Prime software download page.
 +-----------+-----------------+------------+------+
 ; Fmax      ; Restricted Fmax ; Clock Name ; Note ;
 +-----------+-----------------+------------+------+
-; 36.89 MHz ; 36.89 MHz       ; CLOCK_50   ;      ;
+; 35.45 MHz ; 35.45 MHz       ; CLOCK_50   ;      ;
 +-----------+-----------------+------------+------+
 This panel reports FMAX for every clock in the design, regardless of the user-specified clock periods.  FMAX is only computed for paths where the source and destination registers or ports are driven by the same clock.  Paths of different clocks, including generated clocks, are ignored.  For paths between a clock and its inversion, FMAX is computed as if the rising and falling edges are scaled along with FMAX, such that the duty cycle (in terms of a percentage) is maintained. Altera recommends that you always use clock constraints and other slack reports for sign-off analysis.
 
@@ -161,7 +151,7 @@ HTML report is unavailable in plain text report export.
 +----------+--------+-----------------+
 ; Clock    ; Slack  ; End Point TNS   ;
 +----------+--------+-----------------+
-; CLOCK_50 ; -7.105 ; -167.807        ;
+; CLOCK_50 ; -8.207 ; -188.074        ;
 +----------+--------+-----------------+
 
 
@@ -170,7 +160,7 @@ HTML report is unavailable in plain text report export.
 +----------+-------+-----------------+
 ; Clock    ; Slack ; End Point TNS   ;
 +----------+-------+-----------------+
-; CLOCK_50 ; 0.222 ; 0.000           ;
+; CLOCK_50 ; 0.227 ; 0.000           ;
 +----------+-------+-----------------+
 
 
@@ -191,7 +181,7 @@ No paths to report.
 +----------+-------+--------------------------------+
 ; Clock    ; Slack ; End Point TNS                  ;
 +----------+-------+--------------------------------+
-; CLOCK_50 ; 8.911 ; 0.000                          ;
+; CLOCK_50 ; 8.909 ; 0.000                          ;
 +----------+-------+--------------------------------+
 
 
@@ -202,7 +192,7 @@ The design MTBF is not calculated because there are no specified synchronizers i
 Number of Synchronizer Chains Found: 5
 Shortest Synchronizer Chain: 2 Registers
 Fraction of Chains for which MTBFs Could Not be Calculated: 1.000
-Worst Case Available Settling Time: 34.783 ns
+Worst Case Available Settling Time: 32.824 ns
 
 
 
@@ -212,7 +202,7 @@ Worst Case Available Settling Time: 34.783 ns
 +-----------+-----------------+------------+------+
 ; Fmax      ; Restricted Fmax ; Clock Name ; Note ;
 +-----------+-----------------+------------+------+
-; 36.49 MHz ; 36.49 MHz       ; CLOCK_50   ;      ;
+; 35.15 MHz ; 35.15 MHz       ; CLOCK_50   ;      ;
 +-----------+-----------------+------------+------+
 This panel reports FMAX for every clock in the design, regardless of the user-specified clock periods.  FMAX is only computed for paths where the source and destination registers or ports are driven by the same clock.  Paths of different clocks, including generated clocks, are ignored.  For paths between a clock and its inversion, FMAX is computed as if the rising and falling edges are scaled along with FMAX, such that the duty cycle (in terms of a percentage) is maintained. Altera recommends that you always use clock constraints and other slack reports for sign-off analysis.
 
@@ -222,7 +212,7 @@ This panel reports FMAX for every clock in the design, regardless of the user-sp
 +----------+--------+----------------+
 ; Clock    ; Slack  ; End Point TNS  ;
 +----------+--------+----------------+
-; CLOCK_50 ; -7.404 ; -177.400       ;
+; CLOCK_50 ; -8.447 ; -193.890       ;
 +----------+--------+----------------+
 
 
@@ -231,7 +221,7 @@ This panel reports FMAX for every clock in the design, regardless of the user-sp
 +----------+-------+----------------+
 ; Clock    ; Slack ; End Point TNS  ;
 +----------+-------+----------------+
-; CLOCK_50 ; 0.211 ; 0.000          ;
+; CLOCK_50 ; 0.213 ; 0.000          ;
 +----------+-------+----------------+
 
 
@@ -263,7 +253,7 @@ The design MTBF is not calculated because there are no specified synchronizers i
 Number of Synchronizer Chains Found: 5
 Shortest Synchronizer Chain: 2 Registers
 Fraction of Chains for which MTBFs Could Not be Calculated: 1.000
-Worst Case Available Settling Time: 34.712 ns
+Worst Case Available Settling Time: 32.983 ns
 
 
 
@@ -273,7 +263,7 @@ Worst Case Available Settling Time: 34.712 ns
 +----------+-------+------------------+
 ; Clock    ; Slack ; End Point TNS    ;
 +----------+-------+------------------+
-; CLOCK_50 ; 4.686 ; 0.000            ;
+; CLOCK_50 ; 3.875 ; 0.000            ;
 +----------+-------+------------------+
 
 
@@ -282,7 +272,7 @@ Worst Case Available Settling Time: 34.712 ns
 +----------+-------+-----------------+
 ; Clock    ; Slack ; End Point TNS   ;
 +----------+-------+-----------------+
-; CLOCK_50 ; 0.130 ; 0.000           ;
+; CLOCK_50 ; 0.133 ; 0.000           ;
 +----------+-------+-----------------+
 
 
@@ -303,7 +293,7 @@ No paths to report.
 +----------+-------+--------------------------------+
 ; Clock    ; Slack ; End Point TNS                  ;
 +----------+-------+--------------------------------+
-; CLOCK_50 ; 8.498 ; 0.000                          ;
+; CLOCK_50 ; 8.500 ; 0.000                          ;
 +----------+-------+--------------------------------+
 
 
@@ -314,7 +304,7 @@ The design MTBF is not calculated because there are no specified synchronizers i
 Number of Synchronizer Chains Found: 5
 Shortest Synchronizer Chain: 2 Registers
 Fraction of Chains for which MTBFs Could Not be Calculated: 1.000
-Worst Case Available Settling Time: 37.010 ns
+Worst Case Available Settling Time: 35.605 ns
 
 
 
@@ -324,7 +314,7 @@ Worst Case Available Settling Time: 37.010 ns
 +----------+-------+-----------------+
 ; Clock    ; Slack ; End Point TNS   ;
 +----------+-------+-----------------+
-; CLOCK_50 ; 5.673 ; 0.000           ;
+; CLOCK_50 ; 4.996 ; 0.000           ;
 +----------+-------+-----------------+
 
 
@@ -333,7 +323,7 @@ Worst Case Available Settling Time: 37.010 ns
 +----------+-------+----------------+
 ; Clock    ; Slack ; End Point TNS  ;
 +----------+-------+----------------+
-; CLOCK_50 ; 0.120 ; 0.000          ;
+; CLOCK_50 ; 0.121 ; 0.000          ;
 +----------+-------+----------------+
 
 
@@ -365,7 +355,7 @@ The design MTBF is not calculated because there are no specified synchronizers i
 Number of Synchronizer Chains Found: 5
 Shortest Synchronizer Chain: 2 Registers
 Fraction of Chains for which MTBFs Could Not be Calculated: 1.000
-Worst Case Available Settling Time: 37.157 ns
+Worst Case Available Settling Time: 36.003 ns
 
 
 
@@ -375,10 +365,10 @@ Worst Case Available Settling Time: 37.157 ns
 +------------------+----------+-------+----------+---------+---------------------+
 ; Clock            ; Setup    ; Hold  ; Recovery ; Removal ; Minimum Pulse Width ;
 +------------------+----------+-------+----------+---------+---------------------+
-; Worst-case Slack ; -7.404   ; 0.120 ; N/A      ; N/A     ; 8.454               ;
-;  CLOCK_50        ; -7.404   ; 0.120 ; N/A      ; N/A     ; 8.454               ;
-; Design-wide TNS  ; -177.4   ; 0.0   ; 0.0      ; 0.0     ; 0.0                 ;
-;  CLOCK_50        ; -177.400 ; 0.000 ; N/A      ; N/A     ; 0.000               ;
+; Worst-case Slack ; -8.447   ; 0.121 ; N/A      ; N/A     ; 8.454               ;
+;  CLOCK_50        ; -8.447   ; 0.121 ; N/A      ; N/A     ; 8.454               ;
+; Design-wide TNS  ; -193.89  ; 0.0   ; 0.0      ; 0.0     ; 0.0                 ;
+;  CLOCK_50        ; -193.890 ; 0.000 ; N/A      ; N/A     ; 0.000               ;
 +------------------+----------+-------+----------+---------+---------------------+
 
 
@@ -1198,48 +1188,48 @@ No non-DPA dedicated SERDES Receiver circuitry present in device or used in desi
 +--------------------------+
 Info: *******************************************************************
 Info: Running Quartus Prime Timing Analyzer
-    Info: Version 25.1std.0 Build 1129 10/21/2025 SC Lite Edition
-    Info: Processing started: Tue Nov 24 21:13:29 2026
+    Info: Version 23.1std.0 Build 991 11/28/2023 SC Lite Edition
+    Info: Processing started: Mon Nov 30 13:53:23 2026
 Info: Command: quartus_sta angry_eces -c angry_eces
 Info: qsta_default_script.tcl version: #1
 Warning (18236): Number of processors has not been specified which may cause overloading on shared machines.  Set the global assignment NUM_PARALLEL_PROCESSORS in your QSF to an appropriate value for best performance.
-Info (20030): Parallel compilation is enabled and will use 16 of the 16 processors detected
+Info (20030): Parallel compilation is enabled and will use 6 of the 6 processors detected
 Info (21077): Low junction temperature is 0 degrees C
 Info (21077): High junction temperature is 85 degrees C
 Info (332104): Reading SDC File: 'DE1_SoC.sdc'
 Info (332151): Clock uncertainty is not calculated until you update the timing netlist.
-Warning (332174): Ignored filter at DE1_SoC.sdc(7): VGA_B[*] could not be matched with a register File: C:/Users/Raiyan/GitHub/angry-birds-fpga/angryeces/DE1_SoC.sdc Line: 7
-Warning (332174): Ignored filter at DE1_SoC.sdc(7): VGA_G[*] could not be matched with a register File: C:/Users/Raiyan/GitHub/angry-birds-fpga/angryeces/DE1_SoC.sdc Line: 7
-Warning (332174): Ignored filter at DE1_SoC.sdc(7): VGA_R[*] could not be matched with a register File: C:/Users/Raiyan/GitHub/angry-birds-fpga/angryeces/DE1_SoC.sdc Line: 7
-Warning (332049): Ignored set_multicycle_path at DE1_SoC.sdc(7): Argument <to> is an empty collection File: C:/Users/Raiyan/GitHub/angry-birds-fpga/angryeces/DE1_SoC.sdc Line: 7
-    Info (332050): set_multicycle_path -setup -end 2 -from [get_registers {*u_vga|h[*] *u_vga|v[*]}] -to [get_registers {VGA_R[*] VGA_G[*] VGA_B[*]}] File: C:/Users/Raiyan/GitHub/angry-birds-fpga/angryeces/DE1_SoC.sdc Line: 7
-Warning (332049): Ignored set_multicycle_path at DE1_SoC.sdc(8): Argument <to> is an empty collection File: C:/Users/Raiyan/GitHub/angry-birds-fpga/angryeces/DE1_SoC.sdc Line: 8
-    Info (332050): set_multicycle_path -hold  -end 1 -from [get_registers {*u_vga|h[*] *u_vga|v[*]}] -to [get_registers {VGA_R[*] VGA_G[*] VGA_B[*]}] File: C:/Users/Raiyan/GitHub/angry-birds-fpga/angryeces/DE1_SoC.sdc Line: 8
+Warning (332174): Ignored filter at DE1_SoC.sdc(7): VGA_B[*] could not be matched with a register File: W:/angryeces-fsm-slingshot-WORKING/DE1_SoC.sdc Line: 7
+Warning (332174): Ignored filter at DE1_SoC.sdc(7): VGA_G[*] could not be matched with a register File: W:/angryeces-fsm-slingshot-WORKING/DE1_SoC.sdc Line: 7
+Warning (332174): Ignored filter at DE1_SoC.sdc(7): VGA_R[*] could not be matched with a register File: W:/angryeces-fsm-slingshot-WORKING/DE1_SoC.sdc Line: 7
+Warning (332049): Ignored set_multicycle_path at DE1_SoC.sdc(7): Argument <to> is an empty collection File: W:/angryeces-fsm-slingshot-WORKING/DE1_SoC.sdc Line: 7
+    Info (332050): set_multicycle_path -setup -end 2 -from [get_registers {*u_vga|h[*] *u_vga|v[*]}] -to [get_registers {VGA_R[*] VGA_G[*] VGA_B[*]}] File: W:/angryeces-fsm-slingshot-WORKING/DE1_SoC.sdc Line: 7
+Warning (332049): Ignored set_multicycle_path at DE1_SoC.sdc(8): Argument <to> is an empty collection File: W:/angryeces-fsm-slingshot-WORKING/DE1_SoC.sdc Line: 8
+    Info (332050): set_multicycle_path -hold  -end 1 -from [get_registers {*u_vga|h[*] *u_vga|v[*]}] -to [get_registers {VGA_R[*] VGA_G[*] VGA_B[*]}] File: W:/angryeces-fsm-slingshot-WORKING/DE1_SoC.sdc Line: 8
 Info (332123): Deriving Clock Uncertainty. Please refer to report_sdc in the Timing Analyzer to see clock uncertainties.
 Info: Found TIMING_ANALYZER_REPORT_SCRIPT_INCLUDE_DEFAULT_ANALYSIS = ON
 Info: Analyzing Slow 1100mV 85C Model
 Critical Warning (332148): Timing requirements not met
     Info (11105): For recommendations on closing timing, run Report Timing Closure Recommendations in the Timing Analyzer.
-Info (332146): Worst-case setup slack is -7.105
+Info (332146): Worst-case setup slack is -8.207
     Info (332119):     Slack       End Point TNS Clock 
     Info (332119): ========= =================== =====================
-    Info (332119):    -7.105            -167.807 CLOCK_50 
-Info (332146): Worst-case hold slack is 0.222
+    Info (332119):    -8.207            -188.074 CLOCK_50 
+Info (332146): Worst-case hold slack is 0.227
     Info (332119):     Slack       End Point TNS Clock 
     Info (332119): ========= =================== =====================
-    Info (332119):     0.222               0.000 CLOCK_50 
+    Info (332119):     0.227               0.000 CLOCK_50 
 Info (332140): No Recovery paths to report
 Info (332140): No Removal paths to report
-Info (332146): Worst-case minimum pulse width slack is 8.911
+Info (332146): Worst-case minimum pulse width slack is 8.909
     Info (332119):     Slack       End Point TNS Clock 
     Info (332119): ========= =================== =====================
-    Info (332119):     8.911               0.000 CLOCK_50 
+    Info (332119):     8.909               0.000 CLOCK_50 
 Info (332114): Report Metastability: Found 5 synchronizer chains.
     Info (332114): The design MTBF is not calculated because there are no specified synchronizers in the design.
     Info (332114): Number of Synchronizer Chains Found: 5
     Info (332114): Shortest Synchronizer Chain: 2 Registers
     Info (332114): Fraction of Chains for which MTBFs Could Not be Calculated: 1.000
-    Info (332114): Worst Case Available Settling Time: 34.783 ns
+    Info (332114): Worst Case Available Settling Time: 32.824 ns
     Info (332114): 
 Info: Analyzing Slow 1100mV 0C Model
 Info (334003): Started post-fitting delay annotation
@@ -1247,14 +1237,14 @@ Info (334004): Delay annotation completed successfully
 Info (332123): Deriving Clock Uncertainty. Please refer to report_sdc in the Timing Analyzer to see clock uncertainties.
 Critical Warning (332148): Timing requirements not met
     Info (11105): For recommendations on closing timing, run Report Timing Closure Recommendations in the Timing Analyzer.
-Info (332146): Worst-case setup slack is -7.404
+Info (332146): Worst-case setup slack is -8.447
     Info (332119):     Slack       End Point TNS Clock 
     Info (332119): ========= =================== =====================
-    Info (332119):    -7.404            -177.400 CLOCK_50 
-Info (332146): Worst-case hold slack is 0.211
+    Info (332119):    -8.447            -193.890 CLOCK_50 
+Info (332146): Worst-case hold slack is 0.213
     Info (332119):     Slack       End Point TNS Clock 
     Info (332119): ========= =================== =====================
-    Info (332119):     0.211               0.000 CLOCK_50 
+    Info (332119):     0.213               0.000 CLOCK_50 
 Info (332140): No Recovery paths to report
 Info (332140): No Removal paths to report
 Info (332146): Worst-case minimum pulse width slack is 8.941
@@ -1266,43 +1256,43 @@ Info (332114): Report Metastability: Found 5 synchronizer chains.
     Info (332114): Number of Synchronizer Chains Found: 5
     Info (332114): Shortest Synchronizer Chain: 2 Registers
     Info (332114): Fraction of Chains for which MTBFs Could Not be Calculated: 1.000
-    Info (332114): Worst Case Available Settling Time: 34.712 ns
+    Info (332114): Worst Case Available Settling Time: 32.983 ns
     Info (332114): 
 Info: Analyzing Fast 1100mV 85C Model
 Info (334003): Started post-fitting delay annotation
 Info (334004): Delay annotation completed successfully
 Info (332123): Deriving Clock Uncertainty. Please refer to report_sdc in the Timing Analyzer to see clock uncertainties.
-Info (332146): Worst-case setup slack is 4.686
+Info (332146): Worst-case setup slack is 3.875
     Info (332119):     Slack       End Point TNS Clock 
     Info (332119): ========= =================== =====================
-    Info (332119):     4.686               0.000 CLOCK_50 
-Info (332146): Worst-case hold slack is 0.130
+    Info (332119):     3.875               0.000 CLOCK_50 
+Info (332146): Worst-case hold slack is 0.133
     Info (332119):     Slack       End Point TNS Clock 
     Info (332119): ========= =================== =====================
-    Info (332119):     0.130               0.000 CLOCK_50 
+    Info (332119):     0.133               0.000 CLOCK_50 
 Info (332140): No Recovery paths to report
 Info (332140): No Removal paths to report
-Info (332146): Worst-case minimum pulse width slack is 8.498
+Info (332146): Worst-case minimum pulse width slack is 8.500
     Info (332119):     Slack       End Point TNS Clock 
     Info (332119): ========= =================== =====================
-    Info (332119):     8.498               0.000 CLOCK_50 
+    Info (332119):     8.500               0.000 CLOCK_50 
 Info (332114): Report Metastability: Found 5 synchronizer chains.
     Info (332114): The design MTBF is not calculated because there are no specified synchronizers in the design.
     Info (332114): Number of Synchronizer Chains Found: 5
     Info (332114): Shortest Synchronizer Chain: 2 Registers
     Info (332114): Fraction of Chains for which MTBFs Could Not be Calculated: 1.000
-    Info (332114): Worst Case Available Settling Time: 37.010 ns
+    Info (332114): Worst Case Available Settling Time: 35.605 ns
     Info (332114): 
 Info: Analyzing Fast 1100mV 0C Model
 Info (332123): Deriving Clock Uncertainty. Please refer to report_sdc in the Timing Analyzer to see clock uncertainties.
-Info (332146): Worst-case setup slack is 5.673
+Info (332146): Worst-case setup slack is 4.996
     Info (332119):     Slack       End Point TNS Clock 
     Info (332119): ========= =================== =====================
-    Info (332119):     5.673               0.000 CLOCK_50 
-Info (332146): Worst-case hold slack is 0.120
+    Info (332119):     4.996               0.000 CLOCK_50 
+Info (332146): Worst-case hold slack is 0.121
     Info (332119):     Slack       End Point TNS Clock 
     Info (332119): ========= =================== =====================
-    Info (332119):     0.120               0.000 CLOCK_50 
+    Info (332119):     0.121               0.000 CLOCK_50 
 Info (332140): No Recovery paths to report
 Info (332140): No Removal paths to report
 Info (332146): Worst-case minimum pulse width slack is 8.454
@@ -1314,14 +1304,14 @@ Info (332114): Report Metastability: Found 5 synchronizer chains.
     Info (332114): Number of Synchronizer Chains Found: 5
     Info (332114): Shortest Synchronizer Chain: 2 Registers
     Info (332114): Fraction of Chains for which MTBFs Could Not be Calculated: 1.000
-    Info (332114): Worst Case Available Settling Time: 37.157 ns
+    Info (332114): Worst Case Available Settling Time: 36.003 ns
     Info (332114): 
 Info (332102): Design is not fully constrained for setup requirements
 Info (332102): Design is not fully constrained for hold requirements
 Info: Quartus Prime Timing Analyzer was successful. 0 errors, 8 warnings
-    Info: Peak virtual memory: 5551 megabytes
-    Info: Processing ended: Tue Nov 24 21:13:35 2026
-    Info: Elapsed time: 00:00:06
-    Info: Total CPU time (on all processors): 00:00:19
+    Info: Peak virtual memory: 5491 megabytes
+    Info: Processing ended: Mon Nov 30 13:53:51 2026
+    Info: Elapsed time: 00:00:28
+    Info: Total CPU time (on all processors): 00:00:28
 
 

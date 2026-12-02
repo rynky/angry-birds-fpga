@@ -172,12 +172,19 @@ module angry_eces_top (CLOCK_50, KEY, SW, LEDR, HEX0, HEX1, HEX2, HEX3, HEX4, HE
     char_to_7seg d4 (s1, seg4);
     char_to_7seg d5 (s2, seg5);
 
-    assign HEX0 = seg0;
-    assign HEX1 = playing ? 7'h7F : seg1;
-    assign HEX2 = playing ? 7'h7F : seg2;
-    assign HEX3 = seg3;
-    assign HEX4 = seg4;
-    assign HEX5 = seg5;
+    // Rotates "SCOrE XXX HI SCOrE YYY" on the displays
+    wire show_ticker = (state == Screen_TITLE) || (state == Screen_CLEAR) || (state == Screen_OVER);
+    wire [6:0] tick5, tick4, tick3, tick2, tick1, tick0;
+    score_ticker ticker (.clk(clk), .enable(show_ticker),
+        .s2(s2), .s1(s1), .s0(s0), .h2(h2), .h1(h1), .h0(h0),
+        .HEX5(tick5), .HEX4(tick4), .HEX3(tick3), .HEX2(tick2), .HEX1(tick1), .HEX0(tick0));
+
+    assign HEX0 = show_ticker ? tick0 : seg0;
+    assign HEX1 = show_ticker ? tick1 : (playing ? 7'h7F : seg1);
+    assign HEX2 = show_ticker ? tick2 : (playing ? 7'h7F : seg2);
+    assign HEX3 = show_ticker ? tick3 : seg3;
+    assign HEX4 = show_ticker ? tick4 : seg4;
+    assign HEX5 = show_ticker ? tick5 : seg5;
 
     wire [2:0] birdScreen_left = (state == Screen_TITLE) ? 3'b000 :
         (bird == 2'd0) ? 3'b111 : (bird == 2'd1) ? 3'b011 : 3'b001;

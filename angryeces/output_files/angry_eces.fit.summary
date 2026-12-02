@@ -1,12 +1,12 @@
-Fitter Status : Successful - Tue Nov 24 21:13:20 2026
-Quartus Prime Version : 25.1std.0 Build 1129 10/21/2025 SC Lite Edition
+Fitter Status : Successful - Mon Nov 30 13:52:53 2026
+Quartus Prime Version : 23.1std.0 Build 991 11/28/2023 SC Lite Edition
 Revision Name : angry_eces
 Top-level Entity Name : angry_eces_top
 Family : Cyclone V
 Device : 5CSEMA5F31C6
 Timing Models : Final
-Logic utilization (in ALMs) : 3,264 / 32,070 ( 10 % )
-Total registers : 830
+Logic utilization (in ALMs) : 3,392 / 32,070 ( 11 % )
+Total registers : 871
 Total pins : 132 / 457 ( 29 % )
 Total virtual pins : 0
 Total block memory bits : 2,211,840 / 4,065,280 ( 54 % )

@@ -1,0 +1,88 @@
+// Ticker-tape label for the 7 segment display
+module score_ticker #(parameter TICK_CYCLES = 25000000) ( // 0.5 s at 50 MHz
+    input wire clk,
+    input wire enable,
+    input wire [3:0] s2, s1, s0, // current score digits
+    input wire [3:0] h2, h1, h0, // high score
+    output wire [6:0] HEX5, HEX4, HEX3, HEX2, HEX1, HEX0
+);
+    localparam LEN = 28; // 22 characters + 6 blanks
+    localparam NUM_DISPLAYS = 6;
+
+    // 5-bit character codes
+    localparam [4:0] S = 5'h05, C = 5'h0C, O = 5'h00, E = 5'h0E, I = 5'h01;
+    localparam [4:0] R = 5'h10, H = 5'h11, BLANK = 5'h12;
+
+    // character 0 is in the top 5 bits
+    wire [LEN*5-1:0] message = {
+        S, C, O, R, E, BLANK,
+        {1'b0, s2}, {1'b0, s1}, {1'b0, s0}, BLANK,
+        H, I, BLANK,
+        S, C, O, R, E, BLANK,
+        {1'b0, h2}, {1'b0, h1}, {1'b0, h0},
+        BLANK, BLANK, BLANK, BLANK, BLANK, BLANK
+    };
+
+    reg [25:0] tick_count = 26'd0;
+    reg [4:0] offset = LEN - NUM_DISPLAYS;   // start on the trailing blanks
+
+    always @(posedge clk) begin
+        if (!enable) begin
+            tick_count <= 26'd0;
+            offset <= LEN - NUM_DISPLAYS;
+        end else if (tick_count == TICK_CYCLES - 1) begin
+            tick_count <= 26'd0;
+            offset <= (offset == LEN - 1) ? 5'd0 : offset + 5'd1;
+        end else begin
+            tick_count <= tick_count + 26'd1;
+        end
+    end
+
+    // character position shown on each display (wraps around past the end of the message)
+    wire [5:0] sum5 = offset + 6'd0; // HEX5 (leftmost)
+    wire [5:0] sum4 = offset + 6'd1;
+    wire [5:0] sum3 = offset + 6'd2;
+    wire [5:0] sum2 = offset + 6'd3;
+    wire [5:0] sum1 = offset + 6'd4;
+    wire [5:0] sum0 = offset + 6'd5; // HEX0 (rightmost)
+
+    wire [4:0] index5 = (sum5 >= LEN) ? sum5 - LEN : sum5[4:0];
+    wire [4:0] index4 = (sum4 >= LEN) ? sum4 - LEN : sum4[4:0];
+    wire [4:0] index3 = (sum3 >= LEN) ? sum3 - LEN : sum3[4:0];
+    wire [4:0] index2 = (sum2 >= LEN) ? sum2 - LEN : sum2[4:0];
+    wire [4:0] index1 = (sum1 >= LEN) ? sum1 - LEN : sum1[4:0];
+    wire [4:0] index0 = (sum0 >= LEN) ? sum0 - LEN : sum0[4:0];
+
+    // pick the 5-bit character code at each position
+    wire [4:0] code5 = message[(LEN-1-index5)*5 +: 5];
+    wire [4:0] code4 = message[(LEN-1-index4)*5 +: 5];
+    wire [4:0] code3 = message[(LEN-1-index3)*5 +: 5];
+    wire [4:0] code2 = message[(LEN-1-index2)*5 +: 5];
+    wire [4:0] code1 = message[(LEN-1-index1)*5 +: 5];
+    wire [4:0] code0 = message[(LEN-1-index0)*5 +: 5];
+
+    // turn each code into segments
+    ticker_char glyph5 (.code(code5), .HEX(HEX5));
+    ticker_char glyph4 (.code(code4), .HEX(HEX4));
+    ticker_char glyph3 (.code(code3), .HEX(HEX3));
+    ticker_char glyph2 (.code(code2), .HEX(HEX2));
+    ticker_char glyph1 (.code(code1), .HEX(HEX1));
+    ticker_char glyph0 (.code(code0), .HEX(HEX0));
+endmodule
+
+// 5-bit character code to characters g,f,e,d,c,b,a
+module ticker_char (code, HEX);
+    input wire [4:0] code;
+    output reg [6:0] HEX;
+
+    wire [6:0] hex_glyph;
+    char_to_7seg hex_decoder (code[3:0], hex_glyph); // 0-9, C, E, S, O, I
+
+    always @* begin
+        case (code)
+            5'h10: HEX = 7'b0101111; // r (e, g)
+            5'h11: HEX = 7'b0001001; // H (b, c, e, f, g)
+            default: HEX = code[4] ? 7'b1111111 : hex_glyph; // blank for any other codes
+        endcase
+    end
+endmodule
