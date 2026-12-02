@@ -1,12 +1,8 @@
-// Bird vs block/pig collision.
-// When the flying bird touches a live block or pig, the bird is paused, the obstacle
-// flashes white for FLASH_FRAMES frames, then the obstacle is removed and the flight
-// continues. Each break costs one health; on the last break the bird is spent.
 module collision #(parameter Num_blocks=12, parameter Num_pigs=3, parameter MAX_HEALTH=3, parameter FLASH_FRAMES=15)(
     input wire clk,
     input wire reset,
     input wire frame_tick,
-    input wire active,                          // bird is flying and visible
+    input wire active,
     input wire signed [9:0] bird_x,
     input wire signed [9:0] bird_y,
 
@@ -18,32 +14,28 @@ module collision #(parameter Num_blocks=12, parameter Num_pigs=3, parameter MAX_
     input wire [Num_pigs*8-1:0] pig_y_f,
     input wire [Num_pigs-1:0] pig_alive,
 
-    output wire pause,                          // freeze bird motion
-    output wire [Num_blocks-1:0] blk_flash,     // draw these blocks white
-    output wire [Num_pigs-1:0] pig_flash,       // draw these pigs white
-    output wire [Num_blocks-1:0] blk_kill,      // remove these blocks (held for one frame)
-    output wire [Num_pigs-1:0] pig_kill,        // remove these pigs (held for one frame)
-    output wire spent,                          // this break used the last health
+    output wire pause,                          
+    output wire [Num_blocks-1:0] blk_flash,
+    output wire [Num_pigs-1:0] pig_flash,
+    output wire [Num_blocks-1:0] blk_kill,
+    output wire [Num_pigs-1:0] pig_kill,        
+    output wire spent,                          
     output reg [1:0] health
 );
-    localparam S_IDLE = 2'd0, S_FLY = 2'd1, S_FLASH = 2'd2, S_REMOVE = 2'd3;
+    localparam IDLE = 2'd0, FLY = 2'd1, FLASH = 2'd2, REMOVE = 2'd3;
 
     reg [1:0] col_state;
     reg [4:0] flash_timer;
     reg [Num_blocks-1:0] target_block;
     reg [Num_pigs-1:0] target_pig;
 
-    // Sprites are drawn as 20x20 game pixels, but the art is round with a tuft/ears on top.
-    // Hitboxes are inset to the solid body so empty corners never register a hit.
-    // bird: 14x14 body at (+3,+6) inside its 20x20 sprite
+
     localparam signed [11:0] BIRD_LEFT = 12'sd3, BIRD_RIGHT = 12'sd17, BIRD_TOP = 12'sd6, BIRD_BOTTOM = 12'sd20;
-    // pig: 16x15 body at (+2,+5) inside its 20x20 sprite
     localparam [11:0] PIG_LEFT = 12'd2, PIG_RIGHT = 12'd18, PIG_TOP = 12'd5, PIG_BOTTOM = 12'd20;
 
     wire signed [11:0] bird_left = bird_x + BIRD_LEFT, bird_right = bird_x + BIRD_RIGHT;
     wire signed [11:0] bird_top = bird_y + BIRD_TOP, bird_bottom = bird_y + BIRD_BOTTOM;
 
-    // pick exactly one target: the first overlapping live pig, otherwise the first overlapping live block
     reg any_hit;
     reg [Num_blocks-1:0] block_pick;
     reg [Num_pigs-1:0] pig_pick;
@@ -60,7 +52,8 @@ module collision #(parameter Num_blocks=12, parameter Num_pigs=3, parameter MAX_
         box_right = 12'sd0;
         box_top = 12'sd0;
         box_bottom = 12'sd0;
-        // pigs: inset body box
+        
+        // Enemy Hitboxes
         for (loop_index = 5'd0; loop_index < Num_pigs; loop_index = loop_index + 5'd1) begin
             box_left = {3'b000, pig_x_f[loop_index*9 +: 9]} + PIG_LEFT;
             box_right = {3'b000, pig_x_f[loop_index*9 +: 9]} + PIG_RIGHT;
@@ -72,7 +65,8 @@ module collision #(parameter Num_blocks=12, parameter Num_pigs=3, parameter MAX_
                 pig_pick[loop_index] = 1'b1;
             end
         end
-        // blocks: 8x40 vertical, 40x8 horizontal
+        
+        // Block Hitboxes
         for (loop_index = 5'd0; loop_index < Num_blocks; loop_index = loop_index + 5'd1) begin
             if (blk_horiz[loop_index]) begin
                 block_width = 9'd40;
@@ -93,49 +87,50 @@ module collision #(parameter Num_blocks=12, parameter Num_pigs=3, parameter MAX_
         end
     end
 
-    assign pause = (col_state == S_FLASH) || (col_state == S_REMOVE);
+    assign pause = (col_state == FLASH) || (col_state == REMOVE);
     assign blk_flash = target_block & {Num_blocks{pause}};
     assign pig_flash = target_pig & {Num_pigs{pause}};
-    assign blk_kill = target_block & {Num_blocks{(col_state == S_REMOVE)}};
-    assign pig_kill = target_pig & {Num_pigs{(col_state == S_REMOVE)}};
-    assign spent = (col_state == S_REMOVE) && (health == 2'd1);
+    assign blk_kill = target_block & {Num_blocks{(col_state == REMOVE)}};
+    assign pig_kill = target_pig & {Num_pigs{(col_state == REMOVE)}};
+    assign spent = (col_state == REMOVE) && (health == 2'd1);
 
+    // Collision during different Game States FSM
     always @(posedge clk) begin
         if (reset) begin
-            col_state <= S_IDLE;
+            col_state <= IDLE;
             health <= MAX_HEALTH;
             flash_timer <= 5'd0;
             target_block <= {Num_blocks{1'b0}};
             target_pig <= {Num_pigs{1'b0}};
         end else begin
             case (col_state)
-                S_IDLE: begin
+                IDLE: begin
                     health <= MAX_HEALTH;
                     target_block <= {Num_blocks{1'b0}};
                     target_pig <= {Num_pigs{1'b0}};
-                    if (active) col_state <= S_FLY;
+                    if (active) col_state <= FLY;
                 end
-                S_FLY: begin
-                    if (!active) col_state <= S_IDLE;
+                FLY: begin
+                    if (!active) col_state <= IDLE;
                     else if (frame_tick && any_hit) begin
                         target_block <= block_pick;
                         target_pig <= pig_pick;
                         flash_timer <= 5'd0;
-                        col_state <= S_FLASH;
+                        col_state <= FLASH;
                     end
                 end
-                S_FLASH: if (frame_tick) begin
+                FLASH: if (frame_tick) begin
                     flash_timer <= flash_timer + 5'd1;
-                    if (flash_timer == FLASH_FRAMES - 1) col_state <= S_REMOVE;
+                    if (flash_timer == FLASH_FRAMES - 1) col_state <= REMOVE;
                 end
-                S_REMOVE: if (frame_tick) begin
+                REMOVE: if (frame_tick) begin
                     health <= health - 2'd1;
                     target_block <= {Num_blocks{1'b0}};
                     target_pig <= {Num_pigs{1'b0}};
-                    if (health == 2'd1) col_state <= S_IDLE;
-                    else col_state <= S_FLY;
+                    if (health == 2'd1) col_state <= IDLE;
+                    else col_state <= FLY;
                 end
-                default: col_state <= S_IDLE;
+                default: col_state <= IDLE;
             endcase
         end
     end
